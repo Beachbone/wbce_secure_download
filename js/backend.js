@@ -1,5 +1,5 @@
 /*!
- * Secure Download Ultimate – backend.js
+ * Secure Download – backend.js
  * @copyright Copyright (C) 2026 WBCE Community
  * @license   GNU General Public License v2 or later
  */

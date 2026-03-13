@@ -1,6 +1,6 @@
 # Secure Download – Page-Modul für WBCE CMS
 
-**Version:** 4.5.0 | **Lizenz:** GNU GPL | **Kompatibilität:** WBCE 1.6.5+
+**Version:** 4.5.0 | **Lizenz:** GPL v2 or later | **Kompatibilität:** WBCE 1.6.5+
 
 Secure Download ist ein Page-Modul für WBCE CMS, das Dateien per personalisierter Zugangscodes schützt. Besucher geben ihren Code im Frontend ein und erhalten daraufhin einen zeitlich begrenzten Einmal-Download-Link. Die Codes lassen sich im Backend bequem in beliebiger Menge generieren und per CSV exportieren. Jedem Code kann eine eigene Datei sowie ein individuelles Download-Limit zugewiesen werden. Das Modul sichert den Download-Vorgang durch atomare Datenbank-Transaktionen, timing-sichere Token-Vergleiche und MIME-Type-Validierung ab. Bei ungültigen Codes ist eine konfigurierbare Fehlerweiterleitung möglich.
 
