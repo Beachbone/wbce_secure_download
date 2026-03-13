@@ -1,0 +1,103 @@
+/*!
+ * Secure Download Ultimate – backend.css
+ * @copyright Copyright (C) 2026 WBCE Community
+ * @license   GNU General Public License v2 or later
+ */
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+.sd_admin_wrapper { font-family: sans-serif; padding: 15px; background: #fff; }
+.sd_grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 20px; }
+.sd_card { border: 1px solid #ddd; padding: 15px; border-radius: 5px; background: #f9f9f9; }
+
+/* ── Formularelemente ────────────────────────────────────────────────────── */
+.sd_admin_wrapper input[type="text"],
+.sd_admin_wrapper input[type="number"],
+.sd_admin_wrapper input[type="url"] { width: 100%; padding: 8px; margin: 5px 0 15px; box-sizing: border-box; }
+.sd_admin_wrapper textarea { width: 100%; padding: 8px; margin: 5px 0 15px; box-sizing: border-box; }
+.sd_admin_wrapper select { width: 100%; padding: 2px 4px; margin: 5px 0 15px; box-sizing: border-box; }
+
+/* ── BB-Code Hilfe ───────────────────────────────────────────────────────── */
+.sd_bbcode_hint { color: #777; font-size: 12px; margin: -10px 0 15px; border-left: 3px solid #ddd; padding-left: 8px; }
+.sd_bbcode_section { margin-bottom: 6px; }
+.sd_bbcode_label { font-weight: bold; color: #555; display: block; margin-bottom: 2px; }
+.sd_bbcode_list { padding-left: 4px; line-height: 1.9; }
+.sd_bbcode_list div { white-space: nowrap; }
+.sd_bbcode_hint code, .sd_bbcode_inline code { background: #eee; border-radius: 3px; padding: 1px 5px; font-size: 11px; white-space: nowrap; }
+.sd_bbcode_inline { display: block; color: #777; font-size: 12px; margin: -10px 0 15px; }
+
+/* ── Drop-Zone ───────────────────────────────────────────────────────────── */
+.sd_drop_zone { border: 2px dashed #2563eb; padding: 20px; text-align: center; cursor: pointer; background: #eff6ff; }
+.sd_hidden { display: none; }
+
+/* ── Buttons (gemeinsame Basis) ──────────────────────────────────────────── */
+.sd_btn_save,
+.sd_btn_export,
+.sd_btn_danger,
+.sd_btn_upload,
+.sd_btn_generate {
+    display: inline-block;
+    padding: 7px 18px;
+    font-size: 14px;
+    line-height: 1.4;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+    transition: filter .15s;
+}
+.sd_btn_save:hover,
+.sd_btn_export:hover,
+.sd_btn_danger:hover,
+.sd_btn_upload:hover,
+.sd_btn_generate:hover { filter: brightness(.88); }
+
+/* ── Button-Farben ───────────────────────────────────────────────────────── */
+.sd_btn_save     { background: #2563eb; color: #fff !important; }  /* Blau   – Speichern     */
+.sd_btn_export   { background: #475569; color: #fff !important; }  /* Slate  – Export        */
+.sd_btn_danger   { background: #dc2626; color: #fff !important; }  /* Rot    – Löschen       */
+.sd_btn_upload   { background: #475569; color: #fff !important; margin-top: 6px; width: 100%; }  /* Slate – Upload */
+.sd_btn_generate { background: #059669; color: #fff !important; }  /* Grün   – Generieren    */
+
+/* ── Action Bar ─────────────────────────────────────────────────────────── */
+.sd_action_bar { border-top: 2px solid #e5e7eb; padding-top: 15px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+
+/* ── Generate Bar ────────────────────────────────────────────────────────── */
+.sd_generate_bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; border-top: 2px solid #e5e7eb; padding-top: 15px; margin-top: 15px; }
+.sd_generate_bar select { width: 55px; margin: 0; padding: 2px 2px; font-size: 14px; line-height: 1.4; }
+.sd_generate_label { font-weight: bold; font-size: 14px; }
+
+/* ── Statistik-Leiste ────────────────────────────────────────────────────── */
+.sd_stat_bar { display: flex; flex-wrap: wrap; gap: 16px; padding: 10px 15px; margin: 16px 0 4px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 14px; }
+.sd_stat_item { white-space: nowrap; }
+
+/* ── Tabelle ─────────────────────────────────────────────────────────────── */
+.sd_bulk_bar { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; margin-bottom: 4px; }
+.sd_bulk_bar h3 { margin: 0; }
+.sd_chk_col { width: 32px; text-align: center; }
+.sd_table { width: 100%; border-collapse: collapse; }
+.sd_table th, .sd_table td { border: 1px solid #e5e7eb; padding: 10px; text-align: left; }
+.sd_table th[data-sort] { cursor: pointer; white-space: nowrap; }
+.sd_table th[data-sort]:hover { background: #eff6ff; }
+.sd_table th[data-sort] span { color: #94a3b8; font-size: 11px; }
+.sd_tag_red   { color: #dc2626; font-weight: bold; }
+.sd_tag_green { color: #059669; font-weight: bold; }
+.sd_link_reset  { color: #2563eb; text-decoration: none; }
+.sd_link_delete { color: #dc2626; text-decoration: none; }
+.sd_flex_actions { display: flex; gap: 8px; align-items: center; }
+
+/* ── Toggle-Schalter ─────────────────────────────────────────────────────── */
+.sd_toggle_label { display: flex; align-items: center; justify-content: space-between; cursor: pointer; margin: 5px 0 15px; width: 100%; }
+.sd_toggle { position: relative; display: inline-block; width: 46px; height: 24px; flex-shrink: 0; }
+.sd_toggle input { opacity: 0; width: 0; height: 0; margin: 0; padding: 0; }
+.sd_toggle_slider { position: absolute; inset: 0; background: #cbd5e1; border-radius: 24px; transition: background .2s; }
+.sd_toggle_slider::before { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform .2s; }
+.sd_toggle input:checked + .sd_toggle_slider { background: #059669; }
+.sd_toggle input:checked + .sd_toggle_slider::before { transform: translateX(22px); }
+
+@media (max-width: 600px) {
+    .sd_table thead { display: none; }
+    .sd_table tr { display: block; border: 1px solid #e5e7eb; margin-bottom: 10px; }
+    .sd_table td { display: block; text-align: right; }
+    .sd_table td:before { content: attr(data-label); float: left; font-weight: bold; }
+}

@@ -1,0 +1,15 @@
+# Hochgeladene Dateien (werden zur Laufzeit erstellt)
+uploads/
+
+# WBCE-spezifisch
+.htaccess
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

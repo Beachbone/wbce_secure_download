@@ -1,0 +1,12 @@
+/*!
+ * Secure Download Ultimate – frontend.css
+ * @copyright Copyright (C) 2026 WBCE Community
+ * @license   GNU General Public License v2 or later
+ */
+.sd_box { border: 1px solid #ddd; border-radius: 8px; padding: 25px; background: #fff; max-width: 450px; margin: 20px auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.sd_form input { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+.sd_form button { width: 100%; padding: 12px; background: #007bff; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+.sd_err { color: #a94442; background: #f2dede; padding: 10px; border-radius: 4px; }
+.sd_success_box { text-align: center; }
+.sd_dl_link { display: inline-block; margin-top: 15px; background: #28a745; color: #fff !important; padding: 15px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; }
+@media (max-width: 480px) { .sd_box { margin: 10px; padding: 15px; } }
