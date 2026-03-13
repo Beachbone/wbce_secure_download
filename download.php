@@ -1,6 +1,6 @@
 <?php
 /**
- * Secure Download Ultimate – download.php
+ * Secure Download – download.php
  *
  * @module    secure_download
  * @version   4.5.0

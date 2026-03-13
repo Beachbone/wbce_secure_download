@@ -1,6 +1,6 @@
 <?php
 /**
- * Secure Download Ultimate – Language file English
+ * Secure Download – Language file English
  *
  * @module    secure_download
  * @version   4.5.0

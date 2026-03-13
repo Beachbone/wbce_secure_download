@@ -1,6 +1,6 @@
 <?php
 /**
- * Secure Download Ultimate – uninstall.php
+ * Secure Download – uninstall.php
  *
  * @module    secure_download
  * @version   4.5.0
