@@ -3,7 +3,7 @@
  * Secure Download – save.php
  *
  * @module    secure_download
- * @version   4.5.0
+ * @version   4.5.5
  * @author    WBCE Community
  * @copyright Copyright (C) 2026 WBCE Community
  * @license   GNU General Public License v2 or later
@@ -18,8 +18,8 @@ $admin = new admin('Pages', 'pages_modify');
 $ftan_mode = ($_SERVER['REQUEST_METHOD'] === 'GET') ? 'GET' : 'POST';
 if (!$admin->checkFTAN($ftan_mode)) { $admin->print_error(MOD_SD_ERR_FTAN); }
 
-$s_id = (int)$_REQUEST['section_id'];
-$p_id = (int)$_REQUEST['page_id'];
+$s_id = isset($_POST['section_id']) ? (int)$_POST['section_id'] : (int)($_GET['section_id'] ?? 0);
+$p_id = isset($_POST['page_id'])    ? (int)$_POST['page_id']    : (int)($_GET['page_id']    ?? 0);
 
 // Aktionen (Entsperren / Löschen)
 if (isset($_GET['reset_id'])) {
@@ -61,6 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate_tokens'])) {
         $filename     = $database->escapeString($cfg['filename'] ?? '');
         $chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
         for ($i = 0; $i < $amt; $i++) {
+            $tries = 0;
             do {
                 $groups = [];
                 for ($g = 0; $g < $token_blocks; $g++) {
@@ -70,7 +71,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate_tokens'])) {
                 }
                 $token  = implode('-', $groups);
                 $exists = $database->query("SELECT id FROM ".TABLE_PREFIX."mod_secure_download_codes WHERE token = '$token'")->fetchRow();
-            } while ($exists);
+            } while ($exists && ++$tries < 100);
+            if ($tries >= 100) { break; } // Keyspace-Erschöpfung – Generierung abbrechen
             $database->query("INSERT INTO ".TABLE_PREFIX."mod_secure_download_codes
                 (section_id, token, filename) VALUES ('$s_id', '$token', '$filename')");
         }
@@ -79,7 +81,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate_tokens'])) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $filename    = $database->escapeString($_POST['filename']);
+    $raw_fn      = basename(trim($_POST['filename'] ?? ''));
+    $allowed_ext = ['pdf','zip','rar','7z','tar','gz','docx','xlsx','pptx','doc','xls','ppt',
+                    'odt','ods','odp','txt','csv','jpg','jpeg','png','gif','svg','mp4','mp3','wav'];
+    if ($raw_fn !== '') {
+        $ext_fn    = strtolower(pathinfo($raw_fn, PATHINFO_EXTENSION));
+        $disk_path = WB_PATH . MEDIA_DIRECTORY . '/secure_downloads/' . $raw_fn;
+        if (!in_array($ext_fn, $allowed_ext, true) || !file_exists($disk_path)) {
+            $raw_fn = '';
+        }
+    }
+    $filename    = $database->escapeString($raw_fn);
     $upload_only = isset($_POST['upload_file']);
 
     if (isset($_FILES['new_file']) && $_FILES['new_file']['error'] === 0) {
@@ -123,11 +135,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $admin->print_error(MOD_SD_ERR_FILETYPE . implode(', ', array_keys($allowed_mime_map)));
         }
 
-        // 2. MIME-Type des tatsächlichen Dateiinhalts prüfen
-        if (function_exists('finfo_open')) {
-            $finfo     = finfo_open(FILEINFO_MIME_TYPE);
-            $real_mime = finfo_file($finfo, $_FILES['new_file']['tmp_name']);
-            finfo_close($finfo);
+        // 2. MIME-Type des tatsächlichen Dateiinhalts prüfen (OOP-API, kompatibel ab PHP 5.3)
+        if (class_exists('finfo')) {
+            $real_mime = (new finfo(FILEINFO_MIME_TYPE))->file($_FILES['new_file']['tmp_name']);
             if (!in_array($real_mime, $allowed_mime_map[$ext], true)) {
                 $admin->print_error(MOD_SD_ERR_MIME . htmlspecialchars($real_mime) . ').');
             }
@@ -179,7 +189,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         form_title='".$database->escapeString($_POST['form_title'])."',
         form_description='".$database->escapeString($_POST['form_description'])."',
         success_text='".$database->escapeString($_POST['success_text'])."',
-        warn_limit='".(int)$_POST['warn_limit']."',
+        warn_limit='".max(1, (int)$_POST['warn_limit'])."',
         error_url='".$database->escapeString($error_url)."',
         token_blocks='$token_blocks'
         WHERE section_id='$s_id'");

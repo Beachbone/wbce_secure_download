@@ -3,7 +3,7 @@
  * Secure Download – view.php
  *
  * @module    secure_download
- * @version   4.5.0
+ * @version   4.5.5
  * @author    WBCE Community
  * @copyright Copyright (C) 2026 WBCE Community
  * @license   GNU General Public License v2 or later
@@ -85,7 +85,7 @@ if (isset($_POST['token'])) {
     } else {
         $error_url = $data['error_url'] ?? '';
         if ($error_url !== '') {
-            header('Location: ' . $error_url);
+            header('Location: ' . preg_replace('/[\r\n]/', '', $error_url));
             exit;
         }
         $msg = MOD_SD_ERR_INVALID;

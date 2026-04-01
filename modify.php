@@ -3,7 +3,7 @@
  * Secure Download – modify.php
  *
  * @module    secure_download
- * @version   4.5.0
+ * @version   4.5.5
  * @author    WBCE Community
  * @copyright Copyright (C) 2026 WBCE Community
  * @license   GNU General Public License v2 or later
@@ -22,9 +22,9 @@ $data = $database->query("SELECT * FROM ".TABLE_PREFIX."mod_secure_download WHER
 if (!$data) {
     $database->query("INSERT IGNORE INTO ".TABLE_PREFIX."mod_secure_download
         (section_id, page_id, form_title, form_description, success_text, warn_limit, is_active, error_url, token_blocks)
-        VALUES ('$s_id', '".(int)$page_id."', '".MOD_SD_DEFAULT_TITLE."',
-                '".MOD_SD_DEFAULT_DESC."',
-                '".MOD_SD_DEFAULT_SUCCESS."', 1, 1, '', 4)");
+        VALUES ('$s_id', '".(int)$page_id."', '".$database->escapeString(MOD_SD_DEFAULT_TITLE)."',
+                '".$database->escapeString(MOD_SD_DEFAULT_DESC)."',
+                '".$database->escapeString(MOD_SD_DEFAULT_SUCCESS)."', 1, 1, '', 4)");
     $data = $database->query("SELECT * FROM ".TABLE_PREFIX."mod_secure_download WHERE section_id = '$s_id'")->fetchRow();
 }
 
@@ -90,14 +90,14 @@ while ($p = $res_pages->fetchRow()) { $wb_pages[] = $p; }
 ?>
 <link rel="stylesheet" href="<?php echo WB_URL; ?>/modules/secure_download/css/backend.css">
 <script>
-var SD_FILE_STATES = <?php echo json_encode($file_states); ?>;
-var SD_LANG = {
-    confirm_del:  "<?php echo addslashes(MOD_SD_CONFIRM_DEL); ?>",
-    confirm_purge:"<?php echo addslashes(MOD_SD_CONFIRM_PURGE); ?>",
-    dz_default:   "<?php echo addslashes(MOD_SD_DZ_DEFAULT); ?>",
-    dz_chosen:    "<?php echo addslashes(MOD_SD_DZ_CHOSEN); ?>",
-    dz_noapi:     "<?php echo addslashes(MOD_SD_DZ_NOAPI); ?>"
-};
+var SD_FILE_STATES = <?php echo json_encode($file_states, JSON_HEX_TAG | JSON_HEX_AMP); ?>;
+var SD_LANG = <?php echo json_encode([
+    'confirm_del'  => MOD_SD_CONFIRM_DEL,
+    'confirm_purge'=> MOD_SD_CONFIRM_PURGE,
+    'dz_default'   => MOD_SD_DZ_DEFAULT,
+    'dz_chosen'    => MOD_SD_DZ_CHOSEN,
+    'dz_noapi'     => MOD_SD_DZ_NOAPI,
+], JSON_HEX_TAG | JSON_HEX_AMP); ?>;
 </script>
 
 <div class="sd_admin_wrapper">
@@ -177,7 +177,8 @@ var SD_LANG = {
         <div class="sd_action_bar">
             <button type="submit" class="sd_btn_save"><?php echo MOD_SD_BTN_SAVE; ?></button>
             <a href="<?php echo WB_URL; ?>/modules/secure_download/export.php?section_id=<?php echo $s_id; ?>&<?php echo $ftan_url; ?>" class="sd_btn_export"><?php echo MOD_SD_BTN_EXPORT; ?></a>
-            <a href="javascript:confirm_purge('<?php echo WB_URL; ?>/modules/secure_download/save.php?section_id=<?php echo $s_id; ?>&page_id=<?php echo (int)$page_id; ?>&purge_used=1&<?php echo $ftan_url; ?>')" class="sd_btn_danger"><?php echo MOD_SD_BTN_PURGE; ?></a>
+            <?php $esc_purge_url = htmlspecialchars(WB_URL.'/modules/secure_download/save.php?section_id='.$s_id.'&page_id='.(int)$page_id.'&purge_used=1&'.$ftan_url, ENT_QUOTES, 'UTF-8'); ?>
+            <a href="#" data-url="<?php echo $esc_purge_url; ?>" onclick="confirm_purge(this.dataset.url); return false;" class="sd_btn_danger"><?php echo MOD_SD_BTN_PURGE; ?></a>
         </div>
     </form>
 
@@ -185,6 +186,7 @@ var SD_LANG = {
         <?php echo $admin->getFTAN(); ?>
         <input type="hidden" name="section_id" value="<?php echo $s_id; ?>">
         <input type="hidden" name="page_id"    value="<?php echo (int)$page_id; ?>">
+        <span class="sd_generate_fileinfo"><?php echo MOD_SD_LABEL_FILE; ?>: <strong><?php echo $data['filename'] !== '' ? htmlspecialchars($data['filename'], ENT_QUOTES, 'UTF-8') : '<em>'.MOD_SD_PICK_FILE.'</em>'; ?></strong></span>
         <span class="sd_generate_label"><?php echo MOD_SD_GENERATE; ?></span>
         <span><?php echo MOD_SD_GENERATE_AMOUNT; ?>:
             <select name="gen_amount">
@@ -241,6 +243,7 @@ var SD_LANG = {
                         $esc_token   = htmlspecialchars($c['token'] ?? '', ENT_QUOTES, 'UTF-8');
                         $code_file   = ($c['filename'] ?? '') !== '' ? $c['filename'] : ($data['filename'] !== '' ? $data['filename'] : '');
                         $esc_codefile = $code_file !== '' ? htmlspecialchars($code_file, ENT_QUOTES, 'UTF-8') : '<em style="color:#999">'.MOD_SD_PICK_FILE.'</em>';
+                        $esc_del_url  = htmlspecialchars($action_base.'&delete_id='.(int)$c['id'], ENT_QUOTES, 'UTF-8');
                         echo "<tr>
                             <td class='sd_chk_col'><input type='checkbox' name='delete_ids[]' value='{$c['id']}' class='sd_chk_row'></td>
                             <td>{$c['id']}</td>
@@ -250,7 +253,7 @@ var SD_LANG = {
                             <td data-val='{$c['is_active']}'><span class='".($c['is_active']?'sd_tag_green':'sd_tag_red')."'>".($c['is_active']?MOD_SD_STATUS_ACTIVE:MOD_SD_STATUS_OFFLINE)."</span></td>
                             <td class='sd_flex_actions'>
                                 <a href='{$action_base}&reset_id={$c['id']}' class='sd_link_reset'>".MOD_SD_ACTION_RESET."</a> |
-                                <a href=\"javascript:confirm_del('{$action_base}&delete_id={$c['id']}')\" class='sd_link_delete'>".MOD_SD_ACTION_DEL."</a>
+                                <a href=\"#\" data-url=\"{$esc_del_url}\" onclick=\"confirm_del(this.dataset.url); return false;\" class='sd_link_delete'>".MOD_SD_ACTION_DEL."</a>
                             </td>
                         </tr>";
                     }

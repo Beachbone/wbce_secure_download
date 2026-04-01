@@ -89,8 +89,8 @@ if (sdFileSel) {
 
 if (dz && fi) {
     dz.onclick = function() { fi.click(); };
-    dz.ondragover  = function(e) { e.preventDefault(); dz.style.borderColor = '#28a745'; dz.style.background = '#e8f9ee'; };
-    dz.ondragleave = function()  { dz.style.borderColor = '#007bff'; dz.style.background = '#ebf5ff'; };
+    dz.ondragover  = function(e) { e.preventDefault(); dz.style.borderColor = '#287a51'; dz.style.background = '#e6f4ed'; };
+    dz.ondragleave = function()  { dz.style.borderColor = '#28609B'; dz.style.background = '#eef3f9'; };
     dz.ondrop = function(e) {
         e.preventDefault();
         dz.style.borderColor = '#007bff';

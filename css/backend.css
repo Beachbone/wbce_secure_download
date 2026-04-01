@@ -26,7 +26,7 @@
 .sd_bbcode_inline { display: block; color: #777; font-size: 12px; margin: -10px 0 15px; }
 
 /* ── Drop-Zone ───────────────────────────────────────────────────────────── */
-.sd_drop_zone { border: 2px dashed #2563eb; padding: 20px; text-align: center; cursor: pointer; background: #eff6ff; }
+.sd_drop_zone { border: 2px dashed #28609B; padding: 20px; text-align: center; cursor: pointer; background: #eef3f9; }
 .sd_hidden { display: none; }
 
 /* ── Buttons (gemeinsame Basis) ──────────────────────────────────────────── */
@@ -53,11 +53,11 @@
 .sd_btn_generate:hover { filter: brightness(.88); }
 
 /* ── Button-Farben ───────────────────────────────────────────────────────── */
-.sd_btn_save     { background: #2563eb; color: #fff !important; }  /* Blau   – Speichern     */
-.sd_btn_export   { background: #475569; color: #fff !important; }  /* Slate  – Export        */
-.sd_btn_danger   { background: #dc2626; color: #fff !important; }  /* Rot    – Löschen       */
-.sd_btn_upload   { background: #475569; color: #fff !important; margin-top: 6px; width: 100%; }  /* Slate – Upload */
-.sd_btn_generate { background: #059669; color: #fff !important; }  /* Grün   – Generieren    */
+.sd_btn_save     { background: #28609B; color: #fff !important; }  /* Blau   – Speichern     */
+.sd_btn_export   { background: #4e6880; color: #fff !important; }  /* Grau   – Export        */
+.sd_btn_danger   { background: #9b2828; color: #fff !important; }  /* Rot    – Löschen       */
+.sd_btn_upload   { background: #4e6880; color: #fff !important; margin-top: 6px; width: 100%; }  /* Grau   – Upload        */
+.sd_btn_generate { background: #287a51; color: #fff !important; }  /* Grün   – Generieren    */
 
 /* ── Action Bar ─────────────────────────────────────────────────────────── */
 .sd_action_bar { border-top: 2px solid #e5e7eb; padding-top: 15px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
@@ -66,6 +66,7 @@
 .sd_generate_bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; border-top: 2px solid #e5e7eb; padding-top: 15px; margin-top: 15px; }
 .sd_generate_bar select { width: 55px; margin: 0; padding: 2px 2px; font-size: 14px; line-height: 1.4; }
 .sd_generate_label { font-weight: bold; font-size: 14px; }
+.sd_generate_fileinfo { width: 100%; text-align: center; font-size: 13px; color: #555; margin-bottom: 4px; }
 
 /* ── Statistik-Leiste ────────────────────────────────────────────────────── */
 .sd_stat_bar { display: flex; flex-wrap: wrap; gap: 16px; padding: 10px 15px; margin: 16px 0 4px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 14px; }
@@ -78,12 +79,12 @@
 .sd_table { width: 100%; border-collapse: collapse; }
 .sd_table th, .sd_table td { border: 1px solid #e5e7eb; padding: 10px; text-align: left; }
 .sd_table th[data-sort] { cursor: pointer; white-space: nowrap; }
-.sd_table th[data-sort]:hover { background: #eff6ff; }
+.sd_table th[data-sort]:hover { background: #eef3f9; }
 .sd_table th[data-sort] span { color: #94a3b8; font-size: 11px; }
-.sd_tag_red   { color: #dc2626; font-weight: bold; }
-.sd_tag_green { color: #059669; font-weight: bold; }
-.sd_link_reset  { color: #2563eb; text-decoration: none; }
-.sd_link_delete { color: #dc2626; text-decoration: none; }
+.sd_tag_red   { color: #9b2828; font-weight: bold; }
+.sd_tag_green { color: #287a51; font-weight: bold; }
+.sd_link_reset  { color: #28609B; text-decoration: none; }
+.sd_link_delete { color: #9b2828; text-decoration: none; }
 .sd_flex_actions { display: flex; gap: 8px; align-items: center; }
 
 /* ── Toggle-Schalter ─────────────────────────────────────────────────────── */
@@ -92,7 +93,7 @@
 .sd_toggle input { opacity: 0; width: 0; height: 0; margin: 0; padding: 0; }
 .sd_toggle_slider { position: absolute; inset: 0; background: #cbd5e1; border-radius: 24px; transition: background .2s; }
 .sd_toggle_slider::before { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform .2s; }
-.sd_toggle input:checked + .sd_toggle_slider { background: #059669; }
+.sd_toggle input:checked + .sd_toggle_slider { background: #287a51; }
 .sd_toggle input:checked + .sd_toggle_slider::before { transform: translateX(22px); }
 
 @media (max-width: 600px) {

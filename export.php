@@ -3,7 +3,7 @@
  * Secure Download – export.php
  *
  * @module    secure_download
- * @version   4.5.0
+ * @version   4.5.5
  * @author    WBCE Community
  * @copyright Copyright (C) 2026 WBCE Community
  * @license   GNU General Public License v2 or later
